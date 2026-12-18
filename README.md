@@ -15,6 +15,21 @@ The application allows users to create, view, update and delete tasks through a 
 - **Data persistence:** Store task records in MongoDB using Mongoose.
 - **Responsive interface:** A clean interface designed to work across different screen sizes.
 
+## Application Screenshots
+
+Homepage
+![Description of image](screenshots/homepage.png)
+
+
+Task List
+![Description of image](screenshots/task-list.png)
+
+
+Edit Task
+![Description of image](screenshots/edit-task.png)
+
+
+
 ## Technology Stack
 
 **Backend**
@@ -36,7 +51,12 @@ The application allows users to create, view, update and delete tasks through a 
 
 ```text
 Personal_Mini_Task_Manager/
-│
+|
+├── screenshots/
+│   ├── homepage.png
+│   ├── task-list.png
+│   └── edit-task.png
+|
 ├── controllers/
 │   └── tasks.js
 │
