@@ -431,7 +431,7 @@ form > :last-child {
   width: 250px;
   margin: 0 auto;
   text-align: center;
-  margin-top: 6rem;
+  margin-top: 2rem;
   background: var(--black);
 }
 .back-link:hover {
@@ -442,4 +442,163 @@ form > :last-child {
 .single-task-form .form-alert {
   text-align: center;
   margin-top: 1rem;
+}
+
+
+/* =================================
+   UPDATED TASK FORM AND TASK STYLES
+================================= */
+
+/* Consistent styling for form controls */
+input,
+textarea,
+select {
+  font-family: var(--bodyFont);
+  font-size: 0.9rem;
+  color: var(--textColor);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--primary-300);
+  outline-offset: 1px;
+}
+
+/* Textarea */
+textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+/* Select fields */
+select {
+  max-width: 100%;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid var(--grey-300);
+  border-radius: var(--borderRadius);
+  background: var(--grey-50);
+  cursor: pointer;
+}
+
+/* Homepage form field spacing */
+.task-form .form-control {
+  display: block;
+  margin-bottom: 1rem;
+}
+
+/* Keep the task name and submit button together on larger screens */
+@media screen and (min-width: 576px) {
+  .task-form .form-control:first-of-type {
+    display: flex;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Task card layout */
+.task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-description {
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Task metadata */
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Reset the broad span styling in the original stylesheet */
+.single-task span {
+  display: inline;
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+/* Apply the check-circle styling only to the task icon */
+.single-task h5 > span {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-left: -1.25rem;
+  margin-right: 1.5rem;
+}
+
+/* Priority labels */
+.task-priority {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--borderRadius);
+  font-size: 0.7rem;
+  text-transform: capitalize;
+  background: var(--grey-100);
+}
+
+.priority-low {
+  color: var(--green-dark);
+  background: var(--green-light);
+}
+
+.priority-medium {
+  color: var(--primary-700);
+  background: var(--primary-50);
+}
+
+.priority-high {
+  color: var(--red-dark);
+  background: var(--red-light);
+}
+
+/* Due date */
+.task-due-date {
+  font-size: 0.75rem;
+  color: var(--grey-800);
+}
+
+/* Edit page form controls */
+.single-task-form input:not([type="checkbox"]),
+.single-task-form textarea,
+.single-task-form select {
+  width: 100%;
+  max-width: 100%;
+}
+
+.single-task-form textarea {
+  min-height: 7rem;
+}
+
+.single-task-form .task-edit-completed {
+  width: auto;
+}
+
+/* Task card responsiveness */
+@media screen and (max-width: 575px) {
+  .single-task {
+    padding: 1rem;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .single-task-form {
+    padding: 1.5rem;
+  }
+
+  .single-task-form .form-control {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .task-meta {
+    align-items: flex-start;
+  }
 }

@@ -1,39 +1,98 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <!-- favicon -->
     <link rel="shortcut icon" href="./favicon.ico" type="image/x-icon" />
+
     <!-- normalize -->
     <link rel="stylesheet" href="./normalize.css" />
-    <!-- main  -->
+
+    <!-- main css -->
     <link rel="stylesheet" href="./main.css" />
 
-    <title>Edit Task || Final</title>
+    <title>Edit Task | Task Manager</title>
   </head>
+
   <body>
     <div class="container">
       <form class="single-task-form">
         <h4>Edit Task</h4>
+
+        <!-- Task ID retained for JavaScript -->
+        <p class="task-edit-id" hidden></p>
+
         <div class="form-control">
-          <label>Task ID</label>
-          <p class="task-edit-id"></p>
+          <label for="name">Task name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            class="task-edit-name"
+            maxlength="100"
+            required
+          />
         </div>
+
         <div class="form-control">
-          <label for="name">Name</label>
-          <input type="text" name="name" class="task-edit-name" />
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            class="task-edit-description"
+            maxlength="500"
+            rows="3"
+            placeholder="Task description (optional)"
+          ></textarea>
         </div>
+
         <div class="form-control">
-          <label for="completed">completed</label>
-          <input type="checkbox" name="completed" class="task-edit-completed" />
+          <label for="priority">Priority</label>
+          <select
+            id="priority"
+            name="priority"
+            class="task-edit-priority"
+          >
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
         </div>
-        <button type="submit" class="block btn task-edit-btn">edit</button>
+
+        <div class="form-control">
+          <label for="dueDate">Due date (optional)</label>
+          <input
+            type="date"
+            id="dueDate"
+            name="dueDate"
+            class="task-edit-due-date"
+          />
+        </div>
+
+        <div class="form-control">
+          <label for="completed">Completed</label>
+          <input
+            type="checkbox"
+            id="completed"
+            name="completed"
+            class="task-edit-completed"
+          />
+        </div>
+
+        <button type="submit" class="block btn task-edit-btn">
+          Edit
+        </button>
+
         <div class="form-alert"></div>
       </form>
-      <a href="./index.html" class="btn back-link">back to tasks</a>
+
+      <a href="./index.html" class="btn back-link">Back to tasks</a>
     </div>
+
     <!-- axios -->
     <script
       src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"
@@ -41,7 +100,8 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <!-- js -->
-    <script src="./edit-task.js">showTask(); console.log("hello")</script>
+
+    <!-- application JavaScript -->
+    <script src="./edit-task.js"></script>
   </body>
 </html>
